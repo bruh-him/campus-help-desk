@@ -6,9 +6,13 @@ A static HTML/CSS page gives students a single place to find reporting instructi
 
 ## 2. HTTP requests and evidence
 
-A real local HTTP server returned `200 OK` for `/` and `/style.css`, `404 Not Found` for the deliberate request `/missing-test.txt`, then `200 OK` for `/` again. A 404 means the server received the request and responded that the resource was missing; it does not mean the server is down. See [HTTP test results](evidence/http_test_results.txt) and [server log](evidence/http_server_log.txt).
+Edge DevTools recorded `200 OK` for `/` and `/style.css`. Clicking **Test missing resource (404)** returned `404 File not found` for `/missing-test.txt`. A subsequent reload returned `200 OK` for the homepage again. The 404 shows the server answered and could not find that file. It can still serve other resources.
 
-**Browser screenshots pending:** the preparation environment's Chromium policy blocked localhost. On the lab PC, open Network, reload the page, click the 404 test button, and capture the successful page and missing resource requests. Save `evidence/network_200.png` and `evidence/network_404.png`; insert the two images here before submission. The text logs are actual HTTP evidence, not browser screenshots.
+Another process held port 8000, so the test ran on `http://localhost:8001/` with DevTools caching disabled. The screenshots are cropped to the page and DevTools. See the [test record](evidence/http_test_results.txt) and [server log](evidence/http_server_log.txt).
+
+![Edge Network Headers showing 200 OK for the localhost document](evidence/network_200.png)
+
+![Edge Network Headers showing 404 for missing-test.txt](evidence/network_404.png)
 
 ## 3. Data cleaning and query results
 
@@ -19,7 +23,7 @@ A real local HTTP server returned `200 OK` for `/` and `/style.css`, `404 Not Fo
 | D204 | Change `LAPTOP` to `Laptop`. |
 | D201, D205, D206 | Retain unchanged; already valid. |
 
-Seven raw rows became six unique devices. The database uses a primary key on `device_id` and restricts status to Active, Repair or Spare. Actual SQL results: repair — D203 Printer (Lab A), D206 Desktop (Bilal); status counts — Active 3, Repair 2, Spare 1; spare — D205 Router (Store). See [SQL output](evidence/sql_results.txt).
+Seven raw rows became six unique devices. The database uses a primary key on `device_id` and restricts status to Active, Repair or Spare. SQLite passed `PRAGMA integrity_check` and matched all six cleaned rows. The repair list contains D203 Printer (Lab A) and D206 Desktop (Bilal). Status counts are Active 3, Repair 2 and Spare 1. The spare list contains D205 Router (Store). See [SQL output](evidence/sql_results.txt).
 
 ## 4. Program tests
 
@@ -28,7 +32,7 @@ Total MB is the sum of individual sizes; available MB = GB × 1024; ideal second
 | Case | Input (files, sizes, GB, Mbps) | Predicted | Actual |
 |---|---|---|---|
 | Normal | 3; 100, 200, 300; 1; 20 | 600 MB, 240 s, fits, 424 MB left | Matched |
-| Invalid | Zero, negative, text and NaN, then valid values: 2; 100, 200; 1; 10 | Reject 7 entries; 300 MB, 240 s, fits | Matched |
+| Invalid | `0, abc, 2, -50, 100, 0, 200, -1, 1, 0, nan, 10` | Reject 7 entries; 300 MB, 240 s, fits | Matched |
 | Low space | 2; 500, 450; 1; 40 | 950 MB, 190 s, fits, warning | Matched |
 | Exact fit | 1; 1024; 1; 8 | 1024 MB, 1024 s, fits, warning | Matched |
 | Insufficient | 1; 1500; 1; 20 | 1500 MB, 600 s, does not fit | Matched |
@@ -45,7 +49,7 @@ Keep the working database and scripts on the lab PC for offline access. Put a da
 | Accidental deletion or corruption | Keep dated local and cloud copies; test restoring one. |
 | Unsafe commands or malware in VM | Use NAT networking, avoid shared sensitive folders and restore a clean snapshot. |
 
-Cloud sharing is an offline procedure only at present: upload `devices_clean.csv`, grant a consenting classmate view-only access, verify the permission, remove it and verify removal. Do not create a public link. The actual share/revoke and GitHub PR, peer comment and merge remain pending; see completion instructions supplied with the project.
+**Offline explanation.** The Lab 14 records did not identify an approved provider or a consenting recipient for this demonstration. No cloud file was uploaded, shared or revoked. In an approved account, place only `devices_clean.csv` in a dedicated folder. Grant one named recipient Viewer access and verify the permission in the file's access list. Have the recipient confirm they can view it. Remove their entry and verify it is gone. Keep general access restricted throughout.
 
 ## 6. Problem, solution and improvement
 

@@ -1,5 +1,8 @@
-=== Normal: PASS ===
-Input: [3, 100, 200, 300, 1, 20]
+Local verification 2026-12-21T15:12:12+05:00
+Command: python backup_estimator.py
+
+=== Normal ===
+Input: 3, 100, 200, 300, 1, 20
 Campus Lab - Backup Estimator
 Number of files: Size of file 1 (MB): Size of file 2 (MB): Size of file 3 (MB): Available storage (GB): Transfer speed (Mbps): 
 --- Backup estimate ---
@@ -8,8 +11,8 @@ Estimated transfer time: 240.00 seconds (4.00 minutes)
 Result: Backup fits.
 Remaining storage: 424.00 MB
 
-=== Invalid: PASS ===
-Input: [0, 'abc', 2, -50, 100, 0, 200, -1, 1, 0, 'nan', 10]
+=== Invalid ===
+Input: 0, abc, 2, -50, 100, 0, 200, -1, 1, 0, nan, 10
 Campus Lab - Backup Estimator
 Number of files: Invalid input. Enter a positive number of the requested type.
 Number of files: Invalid input. Enter a positive number of the requested type.
@@ -25,8 +28,8 @@ Estimated transfer time: 240.00 seconds (4.00 minutes)
 Result: Backup fits.
 Remaining storage: 724.00 MB
 
-=== Low space: PASS ===
-Input: [2, 500, 450, 1, 40]
+=== Low space ===
+Input: 2, 500, 450, 1, 40
 Campus Lab - Backup Estimator
 Number of files: Size of file 1 (MB): Size of file 2 (MB): Available storage (GB): Transfer speed (Mbps): 
 --- Backup estimate ---
@@ -36,8 +39,8 @@ Result: Backup fits.
 Remaining storage: 74.00 MB
 Warning: Less than 10% of available storage remains.
 
-=== Exact fit: PASS ===
-Input: [1, 1024, 1, 8]
+=== Exact fit ===
+Input: 1, 1024, 1, 8
 Campus Lab - Backup Estimator
 Number of files: Size of file 1 (MB): Available storage (GB): Transfer speed (Mbps): 
 --- Backup estimate ---
@@ -47,8 +50,8 @@ Result: Backup fits.
 Remaining storage: 0.00 MB
 Warning: Less than 10% of available storage remains.
 
-=== Insufficient space: PASS ===
-Input: [1, 1500, 1, 20]
+=== Insufficient space ===
+Input: 1, 1500, 1, 20
 Campus Lab - Backup Estimator
 Number of files: Size of file 1 (MB): Available storage (GB): Transfer speed (Mbps): 
 --- Backup estimate ---
