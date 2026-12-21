@@ -1,0 +1,7 @@
+Actual HTTP test from Python urllib against python -m http.server 8000.
+Not a browser Network panel capture.
+
+GET http://localhost:8000/ -> HTTP 200 (PASS)
+GET http://localhost:8000/style.css -> HTTP 200 (PASS)
+GET http://localhost:8000/missing-test.txt -> HTTP 404 (PASS)
+GET http://localhost:8000/ -> HTTP 200 (PASS)
