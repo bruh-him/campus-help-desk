@@ -1,0 +1,21 @@
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #f3f5f7; color: #202d3b; font: 16px/1.55 Arial, sans-serif; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+header { background: #172b40; color: white; }
+.brand { min-height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: bold; letter-spacing: 1px; }
+.brand span { font-weight: normal; color: #d9e4ef; letter-spacing: 0; }
+.intro { padding: 30px 0 22px; }
+.eyebrow { color: #276c72; letter-spacing: 1.4px; font-size: 12px; font-weight: bold; margin: 0; }
+h1 { font-size: clamp(28px, 5vw, 42px); line-height: 1.16; margin: 6px 0 12px; }
+h2 { font-size: 21px; margin: 0 0 8px; }
+p { margin: 0 0 14px; }
+.button, button { display: inline-block; border: 0; background: #225c65; color: white; border-radius: 5px; padding: 10px 15px; font: bold 14px Arial, sans-serif; text-decoration: none; cursor: pointer; }
+.button:hover, button:hover { background: #17474e; }
+.button:focus-visible, button:focus-visible { outline: 3px solid #c07b28; outline-offset: 3px; }
+.panel { background: white; border: 1px solid #d6dfe5; border-radius: 8px; padding: 20px; margin-bottom: 16px; }
+ol { padding-left: 22px; margin: 0 0 14px; }
+li { padding: 3px 0; }
+.example { background: #eaf3f3; border-left: 3px solid #276c72; padding: 10px 13px; margin-bottom: 10px; }
+.small { font-size: 13px; color: #4c5e6b; margin: 8px 0 0; }
+footer { color: #526371; font-size: 12px; padding-top: 3px !important; padding-bottom: 18px !important; }

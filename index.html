@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Lab Help Desk</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <header>
+    <div class="wrap brand">CAMPUS COMPUTER LAB <span>CS-117 · Demo</span></div>
+  </header>
+  <main class="wrap">
+    <section class="intro">
+      <p class="eyebrow">STUDENT SUPPORT</p>
+      <h1>Campus Lab Help Desk</h1>
+      <p>Report computer, printer and network problems to the lab staff so they can identify the affected device and arrange a repair.</p>
+      <a class="button" href="#report">How to report a problem</a>
+    </section>
+    <section class="panel" id="report">
+      <h2>Report a problem</h2>
+      <ol>
+        <li>Find the device ID on the lab equipment label (for example, D203).</li>
+        <li>Note the lab or desk, what went wrong, and any error message.</li>
+        <li>Give these details to the lab attendant at the help desk. Do not include passwords or personal files.</li>
+      </ol>
+      <div class="example"><strong>Example report (fictional)</strong><br>D203 · Lab A · Printer is not responding.</div>
+      <p class="small">This demonstration page provides instructions only; it does not collect or submit tickets.</p>
+    </section>
+    <section class="panel diagnostics">
+      <h2>HTTP diagnostics</h2>
+      <p>For the CS-117 Network panel demonstration, request a file that intentionally does not exist.</p>
+      <button id="test" type="button">Test missing resource (404)</button>
+      <p id="result" class="small" role="status">Ready for test.</p>
+    </section>
+  </main>
+  <footer class="wrap">Fictional demonstration · Campus Computer Lab</footer>
+  <script>
+    // Deliberately request a non-existent file only when the test is clicked.
+    document.getElementById('test').addEventListener('click', async function () {
+      const result = document.getElementById('result');
+      try {
+        const response = await fetch('missing-test.txt', {cache: 'no-store'});
+        result.textContent = 'HTTP ' + response.status + ' ' + response.statusText;
+      } catch (error) {
+        result.textContent = 'Network error: no HTTP response received.';
+      }
+    });
+  </script>
+</body>
+</html>
