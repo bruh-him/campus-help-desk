@@ -1,0 +1,61 @@
+Local verification 2026-12-21T15:12:12+05:00
+Command: python backup_estimator.py
+
+=== Normal ===
+Input: 3, 100, 200, 300, 1, 20
+Campus Lab - Backup Estimator
+Number of files: Size of file 1 (MB): Size of file 2 (MB): Size of file 3 (MB): Available storage (GB): Transfer speed (Mbps): 
+--- Backup estimate ---
+Total size: 600.00 MB (0.586 GB)
+Estimated transfer time: 240.00 seconds (4.00 minutes)
+Result: Backup fits.
+Remaining storage: 424.00 MB
+
+=== Invalid ===
+Input: 0, abc, 2, -50, 100, 0, 200, -1, 1, 0, nan, 10
+Campus Lab - Backup Estimator
+Number of files: Invalid input. Enter a positive number of the requested type.
+Number of files: Invalid input. Enter a positive number of the requested type.
+Number of files: Size of file 1 (MB): Invalid input. Enter a positive number of the requested type.
+Size of file 1 (MB): Size of file 2 (MB): Invalid input. Enter a positive number of the requested type.
+Size of file 2 (MB): Available storage (GB): Invalid input. Enter a positive number of the requested type.
+Available storage (GB): Transfer speed (Mbps): Invalid input. Enter a positive number of the requested type.
+Transfer speed (Mbps): Invalid input. Enter a positive number of the requested type.
+Transfer speed (Mbps): 
+--- Backup estimate ---
+Total size: 300.00 MB (0.293 GB)
+Estimated transfer time: 240.00 seconds (4.00 minutes)
+Result: Backup fits.
+Remaining storage: 724.00 MB
+
+=== Low space ===
+Input: 2, 500, 450, 1, 40
+Campus Lab - Backup Estimator
+Number of files: Size of file 1 (MB): Size of file 2 (MB): Available storage (GB): Transfer speed (Mbps): 
+--- Backup estimate ---
+Total size: 950.00 MB (0.928 GB)
+Estimated transfer time: 190.00 seconds (3.17 minutes)
+Result: Backup fits.
+Remaining storage: 74.00 MB
+Warning: Less than 10% of available storage remains.
+
+=== Exact fit ===
+Input: 1, 1024, 1, 8
+Campus Lab - Backup Estimator
+Number of files: Size of file 1 (MB): Available storage (GB): Transfer speed (Mbps): 
+--- Backup estimate ---
+Total size: 1024.00 MB (1.000 GB)
+Estimated transfer time: 1024.00 seconds (17.07 minutes)
+Result: Backup fits.
+Remaining storage: 0.00 MB
+Warning: Less than 10% of available storage remains.
+
+=== Insufficient space ===
+Input: 1, 1500, 1, 20
+Campus Lab - Backup Estimator
+Number of files: Size of file 1 (MB): Available storage (GB): Transfer speed (Mbps): 
+--- Backup estimate ---
+Total size: 1500.00 MB (1.465 GB)
+Estimated transfer time: 600.00 seconds (10.00 minutes)
+Result: Backup does not fit.
+Additional storage needed: 476.00 MB

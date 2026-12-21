@@ -1,3 +1,7 @@
+Local verification 2026-12-21T15:12:12+05:00
+PRAGMA integrity_check: ok
+Database matches all six cleaned CSV rows.
+
 -- Q1: Which devices require repair, and who/where are they assigned to?
 SELECT device_id, device_type, assigned_to
 FROM devices

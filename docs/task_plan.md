@@ -14,3 +14,7 @@ Objective: a small fictional campus computer lab help desk, with no external dep
 Optional: diagnose network connection, host IP, server and HTTP status in that order.
 
 Design decisions: plain HTML/CSS with a short JavaScript fetch solely for the deliberate 404, SQLite and standard-library Python. No real credentials, student records, external services or complex frameworks. The starter names are fictional as specified in the lab.
+
+## Execution status
+
+The local HTTP requests, SQLite import/queries and all five Python tests passed. Browser Network screenshots are pending because localhost was blocked by the preparation browser policy. Git commits and the feature branch exist locally; GitHub publication, an authentic classmate comment and merging are pending. Approved cloud sharing/revocation and independent viva are also pending.

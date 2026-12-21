@@ -1,6 +1,9 @@
 """Estimate backup size, storage fit and ideal transfer time."""
 import math
 
+# Warn if the backup leaves less than 10% of available storage.
+LOW_SPACE_PERCENT = 10
+
 
 def positive_number(prompt, number_type):
     """Repeat until a valid positive number is entered."""
@@ -39,6 +42,9 @@ def main():
     if total_mb <= available_mb:
         print("Result: Backup fits.")
         print(f"Remaining storage: {remaining_mb:.2f} MB")
+        remaining_percent = (remaining_mb / available_mb) * 100
+        if remaining_percent < LOW_SPACE_PERCENT:
+            print(f"Warning: Less than {LOW_SPACE_PERCENT}% of available storage remains.")
     else:
         print("Result: Backup does not fit.")
         print(f"Additional storage needed: {-remaining_mb:.2f} MB")

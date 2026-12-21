@@ -1,0 +1,13 @@
+Local browser verification, 21 Dec 2026
+Server: python -u -m http.server 8001 --bind 127.0.0.1
+Browser: Microsoft Edge InPrivate, Network open, Disable cache checked
+Port 8000 was occupied by another process.
+
+15:14:16 GET http://localhost:8001/                 200 OK
+15:14:16 GET http://localhost:8001/style.css        200 OK
+15:14:37 GET http://localhost:8001/missing-test.txt  404 File not found
+15:14:45 GET http://localhost:8001/                 200 OK
+15:14:45 GET http://localhost:8001/style.css        200 OK
+
+The missing-resource request came from the page's diagnostics button.
+The temporary server was stopped after the final reload.
