@@ -55,4 +55,4 @@ Keep the working database and scripts on the lab PC for offline access. Put a da
 
 D203 had conflicting completeness: one row had no status. The matching full row provided a justified correction without inventing data; deduplication and a primary key prevent a repeat. A future improvement would be a real authenticated ticket system with authorized staff access; this is deliberately outside the small static demo.
 
-The work is in the [private GitHub repository](https://github.com/bruh-him/campus-help-desk). [Pull request #1](https://github.com/bruh-him/campus-help-desk/pull/1) is awaiting a classmate comment before merge.
+A classmate suggested a 15% warning threshold in a [review comment](https://github.com/bruh-him/campus-help-desk/pull/1#issuecomment-7909133676). [Pull request #1](https://github.com/bruh-him/campus-help-desk/pull/1) was then merged into `main` with merge commit `7894d34`.
