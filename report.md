@@ -41,15 +41,19 @@ Total MB is the sum of individual sizes; available MB = GB × 1024; ideal second
 
 ## 5. Cloud and virtual machine plan
 
-Keep the working database and scripts on the lab PC for offline access. Put a dated fictional CSV backup in approved university cloud storage (e.g., OneDrive or Google Drive, if approved): **SaaS**, because staff use the provider's finished storage application. GitHub repository hosting is also **SaaS**. Use a local Ubuntu Linux guest in a hypervisor such as VirtualBox for safe command-line experiments. A local VM is not a hosted cloud service; a provider-hosted VM would be **IaaS**. PaaS is unnecessary because no deployed application server is required.
+Keep the working database and scripts on the lab PC for offline access. Keep a dated fictional CSV backup in the university's Google Drive account. Google Drive is **SaaS** because staff use the provider's hosted storage application. GitHub repository hosting is also **SaaS**. Use a local Ubuntu Linux guest in a hypervisor such as VirtualBox for safe command-line experiments. A local VM is not a hosted cloud service; a provider-hosted VM would be **IaaS**. PaaS is unnecessary because no deployed application server is required.
 
 | Risk | Mitigation |
 |---|---|
-| Unauthorized file access | Share with named recipients as Viewer only; revoke after the demonstration. |
+| Unauthorized file access | Keep general access Restricted. Grant Viewer access to one named account and verify its removal after the demonstration. |
 | Accidental deletion or corruption | Keep dated local and cloud copies; test restoring one. |
 | Unsafe commands or malware in VM | Use NAT networking, avoid shared sensitive folders and restore a clean snapshot. |
 
-**Offline explanation.** An institution-managed Google Drive account was visible on the lab computer. Course approval for that account and a consenting recipient were unconfirmed, so the demonstration remains at the offline plan stage. There is no live share to revoke. In an approved account, place only `devices_clean.csv` in a dedicated folder. Grant one named recipient Viewer access and verify the permission in the file's access list. Have the recipient confirm they can view it. Remove their entry and verify it is gone. Keep general access restricted throughout.
+On 21 December 2026, I uploaded only `devices_clean.csv` to the `CS117_Campus_Help_Desk_Demo` folder in the university's Google Drive. I set general access to **Restricted**, granted **Viewer** access to a separate personal Google account I control and verified the role in Drive's **People with access** list. I then removed the Viewer and reopened the sharing dialog. It showed only the university owner and **Restricted** general access. Account names, addresses and profile images are masked in both captures.
+
+![Google Drive access list showing Owner and Viewer with Restricted general access](evidence/cloud_viewer.png)
+
+![Google Drive access list showing only the Owner after Viewer access was revoked](evidence/cloud_revoked.png)
 
 ## 6. Problem, solution and improvement
 
