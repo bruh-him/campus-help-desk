@@ -23,7 +23,7 @@ Another process held port 8000, so the test ran on `http://localhost:8001/` with
 | D204 | Change `LAPTOP` to `Laptop`. |
 | D201, D205, D206 | Retain unchanged; already valid. |
 
-Seven raw rows became six unique devices. The database uses a primary key on `device_id` and restricts status to Active, Repair or Spare. SQLite passed `PRAGMA integrity_check` and matched all six cleaned rows. The repair list contains D203 Printer (Lab A) and D206 Desktop (Bilal). Status counts are Active 3, Repair 2 and Spare 1. The spare list contains D205 Router (Store). See [SQL output](evidence/sql_results.txt).
+Seven raw rows became six unique devices. The database uses a primary key on `device_id` and restricts status to Active, Repair or Spare. DB Browser for SQLite returned `ok` for `PRAGMA integrity_check` and reproduced all three query results. The database matched all six cleaned rows. The repair list contains D203 Printer (Lab A) and D206 Desktop (Bilal). Status counts are Active 3, Repair 2 and Spare 1. The spare list contains D205 Router (Store). See [SQL output](evidence/sql_results.txt).
 
 ## 4. Program tests
 
@@ -49,8 +49,10 @@ Keep the working database and scripts on the lab PC for offline access. Put a da
 | Accidental deletion or corruption | Keep dated local and cloud copies; test restoring one. |
 | Unsafe commands or malware in VM | Use NAT networking, avoid shared sensitive folders and restore a clean snapshot. |
 
-**Offline explanation.** The Lab 14 records did not identify an approved provider or a consenting recipient for this demonstration. No cloud file was uploaded, shared or revoked. In an approved account, place only `devices_clean.csv` in a dedicated folder. Grant one named recipient Viewer access and verify the permission in the file's access list. Have the recipient confirm they can view it. Remove their entry and verify it is gone. Keep general access restricted throughout.
+**Offline explanation.** An institution-managed Google Drive account was visible on the lab computer. Course approval for that account and a consenting recipient were unconfirmed, so the demonstration remains at the offline plan stage. There is no live share to revoke. In an approved account, place only `devices_clean.csv` in a dedicated folder. Grant one named recipient Viewer access and verify the permission in the file's access list. Have the recipient confirm they can view it. Remove their entry and verify it is gone. Keep general access restricted throughout.
 
 ## 6. Problem, solution and improvement
 
 D203 had conflicting completeness: one row had no status. The matching full row provided a justified correction without inventing data; deduplication and a primary key prevent a repeat. A future improvement would be a real authenticated ticket system with authorized staff access; this is deliberately outside the small static demo.
+
+The work is in the [private GitHub repository](https://github.com/bruh-him/campus-help-desk). [Pull request #1](https://github.com/bruh-him/campus-help-desk/pull/1) is awaiting a classmate comment before merge.

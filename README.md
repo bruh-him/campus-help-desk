@@ -30,4 +30,4 @@ Open `devices.db` in DB Browser for SQLite, choose Execute SQL, open `queries.sq
 - `evidence/`: actual browser/network, SQL and test evidence.
 - `docs/`: task plan, viva preparation and optional network diagnosis.
 
-All data is fictional. The page does not collect tickets. Cloud sharing and a GitHub classmate review must be performed by the student with real account permissions; no evidence is fabricated.
+All device records and examples are fictional. See [the report](report.md) for results and demonstration status.
